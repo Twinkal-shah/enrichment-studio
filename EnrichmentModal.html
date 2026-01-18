@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base target="_top">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e4e4e7;
+        }
+
+        .container {
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #a1a1aa;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a1a1aa;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #d4d4d8;
+            margin-bottom: 8px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 14px;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a1a1aa' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        select:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkbox-item.checked {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #6366f1;
+            cursor: pointer;
+        }
+
+        .checkbox-item span {
+            font-size: 13px;
+            color: #e4e4e7;
+        }
+
+        .row-range {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .row-range input {
+            width: 100px;
+            text-align: center;
+        }
+
+        .row-range span {
+            color: #71717a;
+            font-size: 13px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #71717a;
+            margin-top: 6px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #a1a1aa;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .status-message.info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 12px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar.show {
+            display: block;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lead Enrichment</h1>
+            <p>Choose tasks and configure options</p>
+        </div>
+
+        <!-- Prompt & Opener Section -->
+        <div class="section">
+            <div class="section-title">Email Copy Settings</div>
+
+            <div class="form-group">
+                <label>Choose Prompt (for Generate Email Copy)</label>
+                <select id="promptSelect">
+                    <option value="Prompt1">Prompt1 — Company-Based Connector Insight</option>
+                    <option value="Prompt2">Prompt2 — Market Conversations</option>
+                    <option value="Prompt3">Prompt3 — I'm Around Them Daily</option>
+                    <option value="Prompt4">Prompt4 — Saw Some Movement (Deal-Flow)</option>
+                    <option value="Prompt5">Prompt5 — Your Name Came Up (Ultra-Operator)</option>
+                    <option value="Prompt6">Prompt6 — Got a Signal (Most Premium)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Named Opener</label>
+                <select id="openerSelect">
+                    <option value="">No Custom Opener</option>
+                    <option value="Been mapping some signals lately —">Clean & High-Status</option>
+                    <option value="Saw some movement on my side —">I See The Pull</option>
+                    <option value="Your name came up on my end —">Ultra-Operator</option>
+                    <option value="Been curating a few matches this week —">Exclusive Deal-Flow</option>
+                    <option value="Got a signal that fits you —">Premium Minimal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Or Custom Opener</label>
+                <input type="text" id="customOpener" placeholder="Type custom opener (optional)">
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div class="section">
+            <div class="section-title">Lead Enrichment — Tasks</div>
+
+            <div class="checkbox-group">
+                <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskScrapeWebsite">
+                    <span>Scrape Website</span>
+                </label>
+                <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskEmailFinding">
+                    <span>Email Finding</span>
+                </label>
+                <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskEmailVerification">
+                    <span>Email Verification</span>
+                </label>
+                <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskCleanCompanyName">
+                    <span>Clean Company Name</span>
+                </label>
+                <label class="checkbox-item checked" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskGenerateEmailCopy" checked>
+                    <span>Generate Email Copy</span>
+                </label>
+                <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                    <input type="checkbox" id="taskCompanySummary">
+                    <span>Company Summary</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Follow-ups & Scope Section -->
+        <div class="section">
+            <div class="section-title">Additional Options</div>
+
+            <div class="form-group">
+                <label>Follow-ups</label>
+                <select id="followUpSelect">
+                    <option value="0">No follow-up</option>
+                    <option value="1">1 follow-up</option>
+                    <option value="2">2 follow-ups</option>
+                </select>
+                <div class="help-text">Follow-ups only added when Generate Email Copy is selected</div>
+            </div>
+
+            <div class="form-group">
+                <label>Row Range (leave empty for all rows)</label>
+                <div class="row-range">
+                    <input type="number" id="startRow" placeholder="Start" min="2">
+                    <span>to</span>
+                    <input type="number" id="endRow" placeholder="End" min="2">
+                </div>
+                <div class="help-text">Row 1 is headers, data starts at row 2</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-secondary" onclick="closeDialog()">Cancel</button>
+            <button class="btn-primary" onclick="runEnrichment()">Run</button>
+        </div>
+
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        function toggleCheckbox(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('checked', checkbox.checked);
+        }
+
+        function runEnrichment() {
+            const config = {
+                promptKey: document.getElementById('promptSelect').value,
+                opener: document.getElementById('customOpener').value.trim() || document.getElementById('openerSelect').value,
+                tasks: {
+                    scrapeWebsite: document.getElementById('taskScrapeWebsite').checked,
+                    emailFinding: document.getElementById('taskEmailFinding').checked,
+                    emailVerification: document.getElementById('taskEmailVerification').checked,
+                    cleanCompanyName: document.getElementById('taskCleanCompanyName').checked,
+                    generateEmailCopy: document.getElementById('taskGenerateEmailCopy').checked,
+                    companySummary: document.getElementById('taskCompanySummary').checked
+                },
+                followUpCount: parseInt(document.getElementById('followUpSelect').value, 10),
+                startRow: parseInt(document.getElementById('startRow').value, 10) || 0,
+                endRow: parseInt(document.getElementById('endRow').value, 10) || 0
+            };
+
+            // Validate at least one task is selected
+            const hasTask = Object.values(config.tasks).some(v => v);
+            if (!hasTask) {
+                showStatus('Please select at least one task', 'error');
+                return;
+            }
+
+            showStatus('Starting enrichment...', 'info');
+            document.getElementById('progressBar').classList.add('show');
+
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    document.getElementById('progressBarFill').style.width = '100%';
+                    showStatus('✓ ' + result.message, 'success');
+                    setTimeout(function () {
+                        google.script.host.close();
+                    }, 2000);
+                })
+                .withFailureHandler(function (error) {
+                    showStatus('✗ Error: ' + error.message, 'error');
+                    document.getElementById('progressBar').classList.remove('show');
+                })
+                .runLeadEnrichment(config);
+        }
+
+        function showStatus(message, type) {
+            const msg = document.getElementById('statusMessage');
+            msg.textContent = message;
+            msg.className = 'status-message show ' + type;
+        }
+
+        function closeDialog() {
+            google.script.host.close();
+        }
+    </script>
+</body>
+
+</html>

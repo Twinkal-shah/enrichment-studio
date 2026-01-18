@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base target="_top">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            padding: 24px;
+            color: #e4e4e7;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+        }
+
+        .header-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #a1a1aa;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon.blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .section-icon.purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .section-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #a1a1aa;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        input[type="text"]::placeholder,
+        input[type="password"]::placeholder {
+            color: #52525b;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #a1a1aa;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .status-message.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            display: block;
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(99, 102, 241, 0.2);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #71717a;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z" />
+                </svg>
+            </div>
+            <h1>API Settings</h1>
+            <p>Configure your API credentials for email automation</p>
+        </div>
+
+        <!-- Mailsfinder Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon blue">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                </div>
+                <span class="section-title">Mailsfinder</span>
+            </div>
+
+            <div class="form-group">
+                <label>API Key</label>
+                <input type="password" id="mailsfinderKey" placeholder="Enter your Mailsfinder API key">
+                <div class="help-text">Used for email finding and verification</div>
+            </div>
+        </div>
+
+        <!-- Firecrawl Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                    </svg>
+                </div>
+                <span class="section-title">Firecrawl</span>
+            </div>
+
+            <div class="form-group">
+                <label>API Key</label>
+                <input type="password" id="firecrawlKey" placeholder="Enter your Firecrawl API key">
+                <div class="help-text">Used for website scraping and company data extraction</div>
+            </div>
+        </div>
+
+        <!-- Azure OpenAI Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon purple">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8h1.5z" />
+                    </svg>
+                </div>
+                <span class="section-title">Azure OpenAI</span>
+            </div>
+
+            <div class="form-group">
+                <label>Endpoint URL</label>
+                <input type="text" id="azureEndpoint" placeholder="https://your-resource.openai.azure.com">
+            </div>
+
+            <div class="form-group">
+                <label>API Key</label>
+                <input type="password" id="azureApiKey" placeholder="Enter your Azure OpenAI API key">
+            </div>
+
+            <div class="form-group">
+                <label>Deployment Name</label>
+                <input type="text" id="azureDeployment" placeholder="e.g., gpt-4o-mini">
+                <div class="help-text">The name of your deployed model</div>
+            </div>
+
+            <div class="form-group">
+                <label>API Version</label>
+                <input type="text" id="azureApiVersion" placeholder="2024-08-01-preview" value="2024-08-01-preview">
+                <div class="help-text">Common versions: 2024-08-01-preview, 2024-02-15-preview, 2023-05-15</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-secondary" onclick="closeDialog()">Cancel</button>
+            <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <span>Saving settings...</span>
+        </div>
+
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        // Load existing settings on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            google.script.run
+                .withSuccessHandler(function (settings) {
+                    if (settings) {
+                        document.getElementById('mailsfinderKey').value = settings.mailsfinderApiKey || '';
+                        document.getElementById('firecrawlKey').value = settings.firecrawlApiKey || '';
+                        document.getElementById('azureEndpoint').value = settings.azureEndpoint || '';
+                        document.getElementById('azureApiKey').value = settings.azureApiKey || '';
+                        document.getElementById('azureDeployment').value = settings.azureDeployment || '';
+                        document.getElementById('azureApiVersion').value = settings.azureApiVersion || '2024-08-01-preview';
+                    }
+                })
+                .getSettings();
+        });
+
+        function saveSettings() {
+            const settings = {
+                mailsfinderApiKey: document.getElementById('mailsfinderKey').value.trim(),
+                firecrawlApiKey: document.getElementById('firecrawlKey').value.trim(),
+                azureEndpoint: document.getElementById('azureEndpoint').value.trim(),
+                azureApiKey: document.getElementById('azureApiKey').value.trim(),
+                azureDeployment: document.getElementById('azureDeployment').value.trim(),
+                azureApiVersion: document.getElementById('azureApiVersion').value.trim() || '2024-08-01-preview'
+            };
+
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('statusMessage').className = 'status-message';
+
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    document.getElementById('loading').classList.remove('show');
+                    const msg = document.getElementById('statusMessage');
+                    msg.textContent = '✓ Settings saved successfully!';
+                    msg.className = 'status-message success';
+
+                    setTimeout(function () {
+                        google.script.host.close();
+                    }, 1500);
+                })
+                .withFailureHandler(function (error) {
+                    document.getElementById('loading').classList.remove('show');
+                    const msg = document.getElementById('statusMessage');
+                    msg.textContent = '✗ Error: ' + error.message;
+                    msg.className = 'status-message error';
+                })
+                .saveSettings(settings);
+        }
+
+        function closeDialog() {
+            google.script.host.close();
+        }
+    </script>
+</body>
+
+</html>
